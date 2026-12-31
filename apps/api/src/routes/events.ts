@@ -16,6 +16,7 @@ import {
   getWaitlistOffer,
   holdSeats,
   releaseExpiredHolds,
+  withQueuePositions,
 } from "../../../../src/lib/seats";
 import { validateEventInput, validateSeatIds, ValidationError } from "../../../../src/lib/validation";
 import type { RouteDefinition } from "../types";
@@ -388,12 +389,13 @@ async function bookSeats(request: Request, params: Record<string, string>) {
 async function getWaitlist(request: Request, params: Record<string, string>) {
   const user = await getUser(request);
   if (!requireRole(user, [Role.CUSTOMER])) return err("Forbidden", 403);
+  await expireStaleOffers(params.id);
   const entries = await db.waitlistEntry.findMany({
     where: { eventId: params.id, userId: user!.id },
     include: { category: true },
     orderBy: { createdAt: "desc" },
   });
-  return ok({ entries });
+  return ok({ entries: await withQueuePositions(entries) });
 }
 
 async function joinWaitlist(request: Request, params: Record<string, string>) {
@@ -452,7 +454,9 @@ async function joinWaitlist(request: Request, params: Record<string, string>) {
       }
     }
   }
-  return ok({ entry }, 201);
+  if (!entry) return err("Waitlist could not be joined", 409);
+  const [rankedEntry] = await withQueuePositions([entry]);
+  return ok({ entry: rankedEntry }, 201);
 }
 
 async function getOffer(request: Request, _params: Record<string, string>, url: URL) {

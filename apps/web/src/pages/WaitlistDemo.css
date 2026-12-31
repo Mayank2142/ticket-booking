@@ -1,0 +1,30 @@
+.waitlist-demo .waitlist-demo-show {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.waitlist-demo-show h2, .waitlist-demo-customer h3 {
+  margin: 0 0 8px;
+}
+
+.waitlist-demo-show p, .waitlist-demo-customer p {
+  margin: 0 0 8px;
+}
+
+.waitlist-demo-queue {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+
+.waitlist-demo .waitlist-demo-customer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.waitlist-demo [role="timer"] {
+  font-variant-numeric: tabular-nums;
+}

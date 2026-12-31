@@ -91,6 +91,8 @@ html[data-theme="light"] .customer-space { --customer-accent: var(--color-second
 .customer-waitlist-card h3 { margin: 10px 0 !important; }
 .customer-waitlist-card p { color: var(--color-text-muted); font-size: 13px; margin: 4px 0; }
 .customer-waitlist-card strong { display: block; margin-top: 12px; color: var(--color-text-strong); font-size: 13px; }
+.customer-waitlist-offer { display: grid; gap: 10px; justify-items: start; }
+.customer-waitlist-offer strong { margin-top: 0; font-variant-numeric: tabular-nums; }
 .customer-space.customer-space .profile-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: start; gap: 24px; }
 .customer-profile-main { grid-row: span 2; }
 .customer-space.customer-space .account-form { padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-card); min-width: 0; gap: 20px; }
@@ -128,7 +130,7 @@ html[data-theme="light"] .customer-space { --customer-accent: var(--color-second
   .customer-space.customer-space .movie-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .customer-space.customer-space .customer-waitlist-card { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
   .customer-waitlist-card > img { width: 64px; height: 94px; }
-  .customer-waitlist-card > .ui-button { grid-column: 1 / -1; }
+  .customer-waitlist-card > .ui-button, .customer-waitlist-offer { grid-column: 1 / -1; }
 }
 @media (max-width: 550px) {
   .customer-space.customer-space { padding-top: 20px; }

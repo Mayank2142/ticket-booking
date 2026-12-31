@@ -21,6 +21,7 @@ import {
   holdSeats,
   offerNextWaitlistForSeat,
   releaseExpiredHolds,
+  withQueuePositions,
 } from "../src/lib/seats";
 
 type Scenario = Awaited<ReturnType<typeof createScenario>>;
@@ -332,7 +333,12 @@ test("an expired offer cascades to the next customer", async () => {
   const booking = await bookSeat(scenario);
   const first = await joinWaitlist(scenario, 1, 1);
   const second = await joinWaitlist(scenario, 2, 2);
+  const [beforeCancellation] = await withQueuePositions([second]);
+  assert.equal(beforeCancellation.queuePosition, 2);
   await cancelBooking(booking.id, scenario.users[0].id);
+
+  const [afterCancellation] = await withQueuePositions([second]);
+  assert.equal(afterCancellation.queuePosition, 1);
 
   await db.waitlistEntry.update({
     where: { id: first.id },
@@ -353,6 +359,8 @@ test("an expired offer cascades to the next customer", async () => {
   ]);
   assert.equal(expired.status, WaitlistStatus.EXPIRED);
   assert.equal(offered.status, WaitlistStatus.OFFERED);
+  const [afterHandoff] = await withQueuePositions([offered]);
+  assert.equal(afterHandoff.queuePosition, null);
   assert.equal(seat.heldById, scenario.users[2].id);
 });
 

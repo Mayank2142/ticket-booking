@@ -20,6 +20,7 @@ export function SiteFooter({ cities }: { cities: string[] }) {
           <ul>
             <li><Link to="/bookings">My tickets &amp; cancellations</Link></li>
             <li><Link to="/waitlist">Waitlists &amp; ticket offers</Link></li>
+            <li><Link to="/waitlist-demo">Sold-out waitlist demo</Link></li>
             <li><Link to="/account">Account &amp; preferences</Link></li>
             <li><Link to="/saved">Saved movies &amp; events</Link></li>
           </ul>

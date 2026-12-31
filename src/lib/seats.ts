@@ -8,6 +8,27 @@ import { publishSeatUpdate } from "./realtime";
 class WaitlistClaimConflict extends Error {}
 class SeatClaimConflict extends Error {}
 
+export function withQueuePositions<T extends {
+  eventId: string;
+  categoryId: string;
+  position: number;
+  status: WaitlistStatus;
+}>(entries: T[]) {
+  return Promise.all(entries.map(async (entry) => ({
+    ...entry,
+    queuePosition: entry.status === WaitlistStatus.WAITING
+      ? 1 + await db.waitlistEntry.count({
+        where: {
+          eventId: entry.eventId,
+          categoryId: entry.categoryId,
+          status: WaitlistStatus.WAITING,
+          position: { lt: entry.position },
+        },
+      })
+      : null,
+  })));
+}
+
 export async function releaseExpiredHolds(eventId?: string) {
   const expired = await db.showSeat.findMany({
     where: {

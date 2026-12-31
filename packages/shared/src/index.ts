@@ -193,6 +193,7 @@ export type WaitlistOfferDto = {
 export type WaitlistEntryDto = {
   id: string;
   position: number;
+  queuePosition?: number | null;
   status: WaitlistStatus;
   category: { id: string; name: string };
   offerToken?: string | null;

@@ -6,7 +6,7 @@ import { authenticatedResponse } from "../../../../src/lib/auth-response";
 import { db } from "../../../../src/lib/db";
 import { enforceRateLimit } from "../../../../src/lib/rate-limit";
 import { enqueueBackgroundJob, JOB_TYPES } from "../../../../src/lib/jobs";
-import { expireStaleOffers, offerNextWaitlistForSeat } from "../../../../src/lib/seats";
+import { expireStaleOffers, offerNextWaitlistForSeat, withQueuePositions } from "../../../../src/lib/seats";
 import { publishSeatUpdate } from "../../../../src/lib/realtime";
 import { normalizeEmail, validateName, validatePassword, ValidationError } from "../../../../src/lib/validation";
 import { FirebaseAuthError, verifyRecentFirebaseUser } from "../../../../src/lib/firebase-auth";
@@ -229,7 +229,7 @@ export const accountRoutes: RouteDefinition[] = [
         },
         orderBy: { createdAt: "desc" },
       });
-      return ok({ entries });
+      return ok({ entries: await withQueuePositions(entries) });
     },
   },
 ];

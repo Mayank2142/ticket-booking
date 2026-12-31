@@ -15,6 +15,7 @@ import { CataloguePage } from "./pages/CataloguePage";
 import { AccountPage } from "./pages/AccountPage";
 import { BookingDetailsPage } from "./pages/BookingDetailsPage";
 import { WaitlistPage } from "./pages/WaitlistPage";
+import { WaitlistDemoPage } from "./pages/WaitlistDemoPage";
 import { OrganiserEditPage } from "./pages/OrganiserEditPage";
 import { OrganiserReportsPage } from "./pages/OrganiserReportsPage";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
@@ -33,6 +34,7 @@ export function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="verify-email" element={<VerifyEmailPage />} />
         <Route path="events/:eventId" element={<EventPage />} />
+        <Route path="waitlist-demo" element={<WaitlistDemoPage />} />
         <Route element={<ProtectedRoute roles={["CUSTOMER"]} />}>
           <Route path="bookings" element={<BookingsPage />} />
           <Route path="bookings/:bookingId" element={<BookingDetailsPage />} />

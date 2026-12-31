@@ -102,7 +102,7 @@ export function EventPage() {
     source.addEventListener("inventory", refresh);
     source.onerror = () => setRealtimeStatus("fallback");
 
-    const safetyPoll = window.setInterval(() => loadSeats().catch(() => null), 30_000);
+    const safetyPoll = window.setInterval(refresh, 30_000);
     return () => {
       source.close();
       window.clearInterval(safetyPoll);
@@ -248,7 +248,7 @@ export function EventPage() {
     if (!requireCustomer()) return;
     try {
       const result = await api<{ entry: WaitlistEntryDto }>(`/api/events/${eventId}/waitlist`, { method: "POST", body: JSON.stringify({ categoryId }) });
-      setNotice(`You joined the waitlist at position #${result.entry.position}. Offers are for one seat and expire automatically.`);
+      setNotice(`You joined the waitlist at position #${result.entry.queuePosition ?? result.entry.position}. Offers are for one seat and expire automatically.`);
       await loadWaitlist();
     } catch (reason) { setNotice(reason instanceof Error ? reason.message : "Waitlist could not be joined"); }
   }

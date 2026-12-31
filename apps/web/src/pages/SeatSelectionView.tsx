@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { SeatMap, type SeatCell } from "../components/SeatMap";
 import { PosterImage } from "../components/PosterImage";
 import { Badge } from "../components/ui/Badge";
-import { Button } from "../components/ui/Button";
+import { Button, ButtonLink } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { displaySeatLabel, eventArtwork, formatEventDate } from "../lib/presentation";
 import "./SeatSelection.css";
@@ -83,7 +83,17 @@ export function SeatSelectionView({ event, layout, seatCells, showSeats, selecte
             <Card className="seat-selection-pricing"><h3>Pricing & waitlist</h3>{event.prices.map((price) => {
               const left = availability[price.categoryId] ?? 0;
               const entry = waitlist.find((item) => item.category.id === price.categoryId && item.status !== "EXPIRED");
-              return <div className="seat-selection-price-row" key={price.categoryId}><div><strong>{price.category.name}</strong><b>{money(price.price)}</b></div><div><span>{left ? `${left} available` : "Sold out"}</span>{entry ? <strong>{entry.status === "WAITING" ? `Position #${entry.position}` : entry.status}</strong> : !left ? <Button variant="secondary" size="small" onClick={() => onJoinWaitlist(price.categoryId)}>Join waitlist</Button> : null}</div></div>;
+              return <div className="seat-selection-price-row" key={price.categoryId}>
+                <div><strong>{price.category.name}</strong><b>{money(price.price)}</b></div>
+                <div>
+                  <span>{left ? `${left} available` : "Sold out"}</span>
+                  {entry?.status === "WAITING" && <strong>Position #{entry.queuePosition ?? entry.position}</strong>}
+                  {entry?.status === "FULFILLED" && <strong>Offer claimed</strong>}
+                  {entry?.status === "OFFERED" && entry.offerToken && !offer &&
+                    <ButtonLink size="small" to={`/events/${event.id}?offer=${encodeURIComponent(entry.offerToken)}#seats`}>Open seat offer</ButtonLink>}
+                  {!entry && !left && <Button variant="secondary" size="small" onClick={() => onJoinWaitlist(price.categoryId)}>Join waitlist</Button>}
+                </div>
+              </div>;
             })}</Card>
           </aside>
         </div>
