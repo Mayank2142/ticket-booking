@@ -225,7 +225,10 @@ export function EventPage() {
     setWorking(true); setNotice("");
     try {
       const result = await api<{ heldUntil: string }>(`/api/events/${eventId}/seats`, { method: "POST", body: JSON.stringify({ seatIds: selected, offerToken }) });
-      setHeldUntil(result.heldUntil); setNow(Date.now()); setView("checkout"); await loadSeats();
+      setHeldUntil(result.heldUntil);
+      setNow(Date.now());
+      setView("checkout");
+      void loadSeats().catch(() => null);
     } catch (reason) { setNotice(reason instanceof Error ? reason.message : "Seats could not be held"); }
     finally { setWorking(false); }
   }
