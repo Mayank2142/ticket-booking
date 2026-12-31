@@ -31,7 +31,7 @@
 .movies-discovery__poster > a { display: block; height: 100%; }
 .movies-discovery__poster img { width: 100%; height: 100%; object-fit: cover; }
 .movies-discovery__format { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 60px); background: var(--color-primary) !important; color: #fff !important; border-color: #ffffff40 !important; font-size: 10px; }
-.movies-discovery .movies-discovery__favourite { position: absolute; top: 8px; right: 8px; width: 32px; min-height: 32px; padding: 0; background: #11131ce8; color: white; border-color: #ffffff40; font-size: 20px; }
+.movies-discovery .movies-discovery__favourite { position: absolute; top: 8px; right: 8px; width: 32px; min-height: 32px; padding: 0; font-size: 20px; }
 .movies-discovery__price { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, #090a0ff2); color: #fff; padding: 36px 12px 12px; font-size: 12px; font-weight: 700; pointer-events: none; }
 .movies-discovery__movie-body { padding: 14px; }
 .movies-discovery__metadata { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; color: var(--color-tertiary); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }

@@ -128,6 +128,27 @@ h6 {
   background: var(--color-surface-high);
 }
 
+/* Poster and hero artwork stay dark in both themes. */
+.ui-button--overlay {
+  color: #fff;
+  border-color: #8d98b0;
+  background: #151827;
+}
+
+.ui-button--overlay[aria-pressed="true"] {
+  color: #fda4af;
+}
+
+.ui-button--overlay:hover {
+  border-color: #fff;
+  background: #292e44;
+}
+
+.ui-button--overlay:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 .ui-button--ghost {
   color: var(--color-text-muted);
   border-color: transparent;

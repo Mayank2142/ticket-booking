@@ -1,7 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { Link, type LinkProps } from "react-router-dom";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+type ButtonVariant = "primary" | "secondary" | "overlay" | "ghost" | "danger";
 type ButtonSize = "small" | "medium" | "large";
 
 function buttonClassName({ variant, size, fullWidth, className }: {

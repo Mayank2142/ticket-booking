@@ -36,7 +36,7 @@ export function EventDetailsView({ event, availableSeats, realtimeStatus, canFav
         <h1 id="details-title">{event.title}</h1>
         {event.description && <p>{event.description}</p>}
         <ul className="details-design__hero-meta"><li>{event.genre}</li><li>{event.language} · {event.format}</li><li>{formatEventDate(event.date)} · {event.time}</li></ul>
-        {canFavourite && <div className="details-design__save"><Button variant="secondary" size="small" onClick={onFavourite} aria-pressed={event.isFavourite}>{event.isFavourite ? "♥ Saved" : "♡ Save"}</Button>{event.isFavourite && <ButtonLink variant="secondary" size="small" to="/saved">View saved</ButtonLink>}</div>}
+        {canFavourite && <div className="details-design__save"><Button variant="overlay" size="small" onClick={onFavourite} aria-pressed={event.isFavourite}>{event.isFavourite ? "♥ Saved" : "♡ Save"}</Button>{event.isFavourite && <ButtonLink variant="overlay" size="small" to="/saved">View saved</ButtonLink>}</div>}
       </div><Card className="details-design__hero-price"><div><span>{event.prices.length ? "Prices from" : "Prices unavailable"}</span>{event.prices.length > 0 && <strong>₹{getStartingPrice(event.prices)}</strong>}</div><p>{event.venue.name} · {event.venue.city}<br />{event.venue.auditorium}</p><Button fullWidth onClick={onSelectSeats}>Select seats →</Button><a className="details-design__showtimes-link" href="#details-showtimes">Explore showtimes ↓</a></Card></div>
     </section>
     {notice && <Card className="details-design__notice" role="status">{notice}</Card>}

@@ -14,7 +14,6 @@
 .details-design__hero-copy > p { font-size: 15px; color: #e1e1ef; line-height: 1.7; margin: 0; }
 .details-design__hero-meta { display: flex; flex-wrap: wrap; padding: 0; margin: 18px 0 0; list-style: none; gap: 10px 24px; color: #e1e1ef; font-size: 12px; }
 .details-design__save { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.details-design__save .ui-button { background: #1a1d29dc; color: #fff; border-color: #ffffff40; }
 .details-design .details-design__hero-price { padding: 20px; }
 .details-design__hero-price > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .details-design__hero-price > div span { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--color-text-muted); }
