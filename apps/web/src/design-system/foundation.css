@@ -628,7 +628,7 @@ html[data-theme="light"] .mobile-discovery-nav label {
 html[data-theme="light"] .header-location,
 html[data-theme="light"] .theme-toggle {
   color: var(--color-text-muted);
-  border-color: var(--color-border);
+  border-color: var(--color-control-border);
   background: var(--color-surface-low);
 }
 
@@ -641,8 +641,34 @@ html[data-theme="light"] .mobile-discovery-nav select {
 html[data-theme="light"] .button-ghost,
 html[data-theme="light"] .ui-button--secondary {
   color: var(--color-text);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-control-border);
   background: transparent;
+}
+
+html[data-theme="light"] .button-ghost:hover,
+html[data-theme="light"] .ui-button--secondary:hover {
+  color: var(--color-text-strong);
+  border-color: var(--color-text-subtle);
+  background: var(--color-surface-low);
+}
+
+html[data-theme="light"] .icon-button {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+  background: var(--color-surface);
+}
+
+html[data-theme="light"] .icon-button:hover:not(:disabled) {
+  color: #991b1b;
+  border-color: #991b1b;
+  background: #fef2f2;
+}
+
+html[data-theme="light"] .icon-button:disabled {
+  color: var(--color-text-subtle);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-low);
+  opacity: 1;
 }
 
 html[data-theme="light"] .form-control,

@@ -88,6 +88,8 @@ html[data-theme="light"] .seat-selection-design {
 .seat-selection-design #seats .seat-legend .legend-held { background: var(--seat-held-bg); border-color: #a16207; }
 .seat-selection-design #seats .seat-legend .legend-mine { background: var(--seat-mine-bg); border: 2px dashed var(--color-tertiary); }
 .seat-selection-design #seats .seat-legend .legend-booked { background: var(--seat-booked-bg); border: 0; }
+html[data-theme="light"] .seat-selection-design #seats .seat-booked,
+html[data-theme="light"] .seat-selection-design #seats .seat-legend .legend-booked { border: 1px solid var(--seat-edge); }
 .seat-selection-design #seats .seat-legend .legend-unavailable { background: repeating-linear-gradient(135deg, var(--seat-booked-bg) 0 3px, var(--color-surface) 3px 6px); border-style: dashed; }
 .seat-selection-design #seats .seat-legend .legend-blocked { background: transparent; border-style: dashed; position: relative; }
 .seat-selection-design #seats .legend-blocked::after { content: ""; position: absolute; width: 11px; height: 1px; background: var(--seat-edge); top: 5px; left: 0; transform: rotate(-35deg); }
