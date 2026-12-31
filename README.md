@@ -6,8 +6,14 @@
 
 A React + Node.js booking application for movies and live events, with visual seat selection, temporary holds, fair waitlists and QR tickets.
 
+[Live demo on Render](https://ticket-booking-o0py.onrender.com/) · [Sold-out waitlist demo](https://ticket-booking-o0py.onrender.com/waitlist-demo) · [Screenshots](#product-preview) · [Start locally](#local-setup) · [Architecture](#architecture) · [Tests](#testing)
 
-[Screenshots](#product-preview) · [What makes it different](#what-makes-cinebook-different) · [Start locally](#local-setup) · [Project structure](#project-structure) · [Tech stack](#architecture) · [Tests](#testing) · [Routes](#application-routes)
+## Try CineBook
+
+- **Book a seat.** Open the [live catalogue](https://ticket-booking-o0py.onrender.com/movies), create a customer account, choose a showtime and hold your seats. Confirm the reservation and find the downloadable QR pass in [My Tickets](https://ticket-booking-o0py.onrender.com/bookings).
+- **Watch a seat pass down the queue.** Open the [sold-out walkthrough](https://ticket-booking-o0py.onrender.com/waitlist-demo) and cancel the demo booking. Asha gets the first offer. When her 15-second window expires, Kabir can claim the same seat. The walkthrough runs without an account and leaves live bookings untouched.
+
+The hosted instance uses sample screenings, demo reservations, and email previews. Render's free service may take about a minute to wake after inactivity.
 
 ## Features
 
@@ -15,7 +21,7 @@ A React + Node.js booking application for movies and live events, with visual se
 |---|---|
 | Discovery | Movies and Live Events, search, city/date/language/format/genre/venue filters, sorting, pagination, favourites and recommendations |
 | Booking | Showtimes, category pricing, accessible seats, live inventory, expiring holds, review, confirmation and QR tickets |
-| Customer | Upcoming/previous/cancelled tickets, booking details, cancellation, saved content, waitlist history/offers, profile, preferences and account security |
+| Customer | Ticket history, cancellations, saved content, live queue positions, seat-offer countdowns, profile and account security |
 | Organiser | Owned content/show management, batch shows, lifecycle controls, inventory, attendees, filtered reports and confirmed-booking CSV export |
 | Administrator | Cities, venues, auditoriums, users/roles, platform shows/bookings, statistics, jobs, email previews/retries and audit history |
 
@@ -340,7 +346,8 @@ See [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) and [the implementation plan](docs/LOCA
 | `/events/:eventId` | Everyone; customer for booking | Details, showtimes, seat map and review/confirmation |
 | `/login`, `/register`, `/verify-email` | Everyone | Identity and email verification |
 | `/bookings`, `/bookings/:bookingId` | Customer | Ticket history, QR details and cancellation |
-| `/saved`, `/waitlist`, `/account` | Customer | Favourites, offers/history and settings |
+| `/saved`, `/waitlist`, `/account` | Customer | Favourites, live queue positions, timed offers, history and settings |
+| `/waitlist-demo` | Everyone | Replay a sold-out screening and watch an expired offer pass to the next customer |
 | `/organiser/events` | Organiser/Admin | Owned show dashboard |
 | `/organiser/events/new`, `/organiser/events/:eventId/edit` | Organiser/Admin | Creation and safe editing |
 | `/organiser/reports`, `/organiser/events/:eventId` | Organiser/Admin | Filtered reports and show performance |
@@ -444,7 +451,9 @@ This is **not a guarantee of 10,000 simultaneous authenticated booking users or 
 
 ## Deployment notes
 
-No hosted demo URL is promised here. Production needs PostgreSQL, strong secrets, HTTPS, correct `APP_URL`/`WEB_URL`/CORS origins, migrations and a separately running worker. Add Redis for cross-instance coordination and verified SMTP for external delivery. Remove public demo credentials and review artwork rights before launch.
+The [hosted demo](https://ticket-booking-o0py.onrender.com/) runs the Node.js API and compiled React app on Render with PostgreSQL. On the free demo instance, the background worker runs alongside the API and processes hold expiry, waitlist offers and notification jobs while the service is awake.
+
+Production needs strong secrets, HTTPS, correct `APP_URL`/`WEB_URL`/CORS origins, migrations and a continuously running worker. Add Redis for cross-instance coordination and configure a verified email provider for external delivery. Remove local seed credentials and review artwork rights before launch.
 
 Readiness is `/api/ready`; liveness is `/api/health`. Configured Redis and optional `READINESS_REQUIRE_SMTP` affect readiness. `.env.example` documents pooling, hold/offer durations, retry scheduling and scaling. Never publish `.env`, database files, tokens or SMTP secrets.
 
